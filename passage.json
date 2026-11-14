@@ -1,0 +1,338 @@
+{
+ "_note": "All wording the app shows. Psalm 1 pasted by the user from the ESV (footnote markers removed, LORD restored per user); copyright notice as supplied by the user. Habits run in this order; completing all of them reveals the day's garden item. Picture days refer to approved register rows. little_walk: the stations in the short walk for little ones. study.questions is a bank, two per verse: each day shows the two for the verse in focus and one for the next verse. audio.src: put an MP3 of Psalm 1 at that path to replace the device voice; audio.cues: optional start time in seconds for each line, in order.",
+ "opening_line": "Every day you walk with the Word, something new grows.",
+ "passage": {
+  "reference": "Psalm 1 (ESV)",
+  "heading": "The Way of the Righteous and the Wicked",
+  "stanzas": [
+   [
+    [
+     1,
+     [
+      "Blessed is the man",
+      "who walks not in the counsel of the wicked,",
+      "nor stands in the way of sinners,",
+      "nor sits in the seat of scoffers;"
+     ]
+    ],
+    [
+     2,
+     [
+      "but his delight is in the law of the LORD,",
+      "and on his law he meditates day and night."
+     ]
+    ]
+   ],
+   [
+    [
+     3,
+     [
+      "He is like a tree",
+      "planted by streams of water",
+      "that yields its fruit in its season,",
+      "and its leaf does not wither.",
+      "In all that he does, he prospers."
+     ]
+    ],
+    [
+     4,
+     [
+      "The wicked are not so,",
+      "but are like chaff that the wind drives away."
+     ]
+    ]
+   ],
+   [
+    [
+     5,
+     [
+      "Therefore the wicked will not stand in the judgment,",
+      "nor sinners in the congregation of the righteous;"
+     ]
+    ],
+    [
+     6,
+     [
+      "for the LORD knows the way of the righteous,",
+      "but the way of the wicked will perish."
+     ]
+    ]
+   ]
+  ],
+  "copyright": [
+   "ESV® Text Edition® (2016).",
+   "The ESV® Bible (The Holy Bible, English Standard Version®) copyright © 2001 by Crossway Bibles, a publishing ministry of Good News Publishers. The ESV® text has been reproduced in cooperation with and by permission of Good News Publishers. Unauthorized reproduction of this publication is prohibited. All rights reserved.",
+   "The ESV® Bible (The Holy Bible, English Standard Version®) is adapted from the Revised Standard Version of the Bible, copyright Division of Christian Education of the National Council of the Churches of Christ in the U.S.A. All rights reserved."
+  ]
+ },
+ "habits": [
+  {
+   "key": "hear",
+   "label": "Hear",
+   "purpose": "To be informed",
+   "prompt": "Listen to YHWH speak to you.",
+   "name": "The Listening Spring",
+   "restored": "The spring is flowing."
+  },
+  {
+   "key": "read",
+   "label": "Read",
+   "purpose": "To be healthy",
+   "prompt": "Read the passage yourself, aloud but slowly.",
+   "name": "The Morning Light",
+   "restored": "Light falls across the garden."
+  },
+  {
+   "key": "study",
+   "label": "Study",
+   "purpose": "To be intelligent",
+   "prompt": "Find one word or detail you hadn't noticed, and ask what it means.",
+   "name": "The Quiet Grove",
+   "restored": "The grove puts out new leaves."
+  },
+  {
+   "key": "memorise",
+   "label": "Memorise",
+   "purpose": "To be skilful",
+   "prompt": "Say one verse from memory without looking.",
+   "name": "The Stepping Stones",
+   "restored": "The stones settle in the stream."
+  },
+  {
+   "key": "meditate",
+   "label": "Meditate",
+   "purpose": "To be fruitful",
+   "prompt": "Sit quietly for one minute and think over one phrase.",
+   "name": "The Still Pool",
+   "restored": "The pool is calm and clear."
+  },
+  {
+   "key": "apply",
+   "label": "Apply",
+   "purpose": "To be obedient",
+   "prompt": "Choose one thing from the passage to do today.",
+   "name": "The Good Soil",
+   "restored": "The soil is ready for seed."
+  },
+  {
+   "key": "proclaim",
+   "label": "Proclaim",
+   "purpose": "To multiply",
+   "prompt": "Tell someone one thing you learnt today.",
+   "name": "The Scattered Seeds",
+   "restored": "Seeds are carried on the wind."
+  }
+ ],
+ "audio": {
+  "src": null,
+  "cues": null
+ },
+ "prayer_before": {
+  "intro": "Pray first, if you like. You can skip this.",
+  "family": "Lord, as we open your Word, quiet our minds and open our hearts. Teach us what you want us to see, and give us the courage to follow. Amen.",
+  "little": "God, thank you for loving us. Help us listen well today. Open our hearts to your Word. Amen."
+ },
+ "study": {
+  "context_title": "Know the setting",
+  "context": "Psalm 1 is the first psalm in the book of Psalms. It sets two ways of life side by side: the way of the righteous and the way of the wicked.",
+  "intro": "Answer from the psalm. If you are not sure, read the verse again.",
+  "questions": [
+   {
+    "q": "Whose counsel does the blessed man not walk in?",
+    "verse": 1,
+    "options": [
+     "The counsel of the wicked",
+     "The counsel of the righteous",
+     "The counsel of the LORD"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Whose seat does he not sit in?",
+    "verse": 1,
+    "options": [
+     "The seat of the righteous",
+     "The seat of scoffers",
+     "The seat of sinners"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What is his delight in?",
+    "verse": 2,
+    "options": [
+     "The way of sinners",
+     "The counsel of the wicked",
+     "The law of the LORD"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "When does he meditate on the law of the LORD?",
+    "verse": 2,
+    "options": [
+     "Only in the morning",
+     "Once a week",
+     "Day and night"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where is the tree planted?",
+    "verse": 3,
+    "options": [
+     "By streams of water",
+     "In the desert",
+     "On a rock"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What does its leaf not do?",
+    "verse": 3,
+    "options": [
+     "Grow",
+     "Wither",
+     "Bear fruit"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What are the wicked like?",
+    "verse": 4,
+    "options": [
+     "A tree in its season",
+     "Chaff that the wind drives away",
+     "Streams of water"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What drives the chaff away?",
+    "verse": 4,
+    "options": [
+     "The wind",
+     "The water",
+     "The season"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where will the wicked not stand?",
+    "verse": 5,
+    "options": [
+     "By streams of water",
+     "In the seat of scoffers",
+     "In the judgment"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where will sinners not stand?",
+    "verse": 5,
+    "options": [
+     "In the congregation of the righteous",
+     "In the way of sinners",
+     "In the counsel of the wicked"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Whose way does the LORD know?",
+    "verse": 6,
+    "options": [
+     "The way of sinners",
+     "The way of the righteous",
+     "The way of scoffers"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What will happen to the way of the wicked?",
+    "verse": 6,
+    "options": [
+     "It will prosper",
+     "It will yield fruit",
+     "It will perish"
+    ],
+    "answer": 2
+   }
+  ],
+  "hint": "Good try. Read verse {v} again and look for the answer there.",
+  "ok": "Yes.",
+  "cross": "Read next: Jeremiah 17:7–8, another picture of a tree planted by water."
+ },
+ "meditate": {
+  "phrase_verse": 2,
+  "phrase_line": 1,
+  "intro": "Sit still. Breathe slowly with the circle, and keep this line in mind.",
+  "choose": "Which word is closest to how you feel right now?",
+  "words": [
+   "Peace",
+   "Delight",
+   "Trust"
+  ],
+  "note": "Add a line if you like (only you will see it)"
+ },
+ "memorise": {
+  "pictures": {
+   "3": [
+    347,
+    33,
+    207,
+    371
+   ],
+   "4": [
+    null,
+    414
+   ]
+  },
+  "distractors": {
+   "3": [
+    22,
+    26,
+    72,
+    414,
+    116
+   ],
+   "4": [
+    22,
+    26,
+    72,
+    33,
+    347
+   ]
+  },
+  "prayers": [
+   "Lord, keep me from the counsel of the wicked. Help me choose good company today. Amen.",
+   "Lord, give me delight in your law. Help me think on it day and night. Amen.",
+   "Plant me by your streams, Lord, so that I bear fruit in its season. Amen.",
+   "Lord, keep me rooted in you, so that I am not blown away like chaff. Amen.",
+   "Lord, help me stand with the righteous. Amen.",
+   "Lord, thank you that you know my way. Lead me in it. Amen."
+  ]
+ },
+ "apply": {
+  "intro": "Pick one small action to live out this psalm today.",
+  "cards": [
+   "Stop once today, like a tree drinking from the stream, and spend two quiet minutes with God's Word.",
+   "Say no to one thing today that pulls you away from what is right.",
+   "Tell God one thing you delight in about his Word."
+  ],
+  "small": "Read verse 3 once more before bed.",
+  "thanks": "Thank you for being honest. Honest steps are how the garden grows."
+ },
+ "proclaim": {
+  "intro": "Choose a verse and share it today.",
+  "say": "Say this verse to someone: a parent, a friend, or anyone nearby who will listen. If you are alone, say it to God out loud.",
+  "who": "Who did you tell? (only you will see this)",
+  "said": "I said it",
+  "send": "Send it as a message",
+  "copied": "Copied. Paste it into a message."
+ },
+ "little_walk": [
+  "hear",
+  "meditate",
+  "proclaim"
+ ]
+}
