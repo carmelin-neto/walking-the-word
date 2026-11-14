@@ -1,5 +1,5 @@
 {
- "_note": "All wording the app shows. Psalm 1 pasted by the user from the ESV (footnote markers removed, LORD restored per user); copyright notice as supplied by the user. Habits run in this order; completing all of them reveals the day's garden item. Picture days refer to approved register rows. little_walk: the stations in the short walk for little ones. study.questions is a bank, two per verse: each day shows the two for the verse in focus and one for the next verse. audio.src: put an MP3 of Psalm 1 at that path to replace the device voice; audio.cues: optional start time in seconds for each line, in order.",
+ "_note": "All wording the app shows. Psalm 1 pasted by the user from the ESV (footnote markers removed, LORD restored per user); copyright notice as supplied by the user. Habits run in this order; completing all of them reveals the day's garden item. Picture days refer to approved register rows. little_walk: the stations in the short walk for little ones. study.questions is a bank, two per verse: each day shows the two for the verse in focus and one for the next verse. audio.src: put an MP3 of Psalm 1 at that path to replace the device voice; audio.cues: optional start time in seconds for each line, in order. Copyright: 'copyright' is the short credit shown under the passage; 'copyright_full' is shown on About. Both follow Crossway's standard notice as confirmed by search on 14 Nov 2026 (crossway.org itself could not be fetched): check the exact wording at crossway.org/permissions before any public release.",
  "opening_line": "Every day you walk with the Word, something new grows.",
  "passage": {
   "reference": "Psalm 1 (ESV)",
@@ -60,32 +60,36 @@
    ]
   ],
   "copyright": [
-   "ESV® Text Edition® (2016).",
-   "The ESV® Bible (The Holy Bible, English Standard Version®) copyright © 2001 by Crossway Bibles, a publishing ministry of Good News Publishers. The ESV® text has been reproduced in cooperation with and by permission of Good News Publishers. Unauthorized reproduction of this publication is prohibited. All rights reserved.",
-   "The ESV® Bible (The Holy Bible, English Standard Version®) is adapted from the Revised Standard Version of the Bible, copyright Division of Christian Education of the National Council of the Churches of Christ in the U.S.A. All rights reserved."
+   "ESV Text Edition: 2025.",
+   "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."
+  ],
+  "copyright_full": [
+   "ESV Text Edition: 2025.",
+   "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
+   "The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated in whole or in part into any other language."
   ]
  },
  "habits": [
   {
    "key": "hear",
    "label": "Hear",
-   "purpose": "To be informed",
-   "prompt": "Listen to YHWH speak to you.",
+   "purpose": "let it reach you",
+   "prompt": "Listen to God’s Word.",
    "name": "The Listening Spring",
    "restored": "The spring is flowing."
   },
   {
    "key": "read",
    "label": "Read",
-   "purpose": "To be healthy",
-   "prompt": "Read the passage yourself, aloud but slowly.",
+   "purpose": "see it for yourself",
+   "prompt": "Read it yourself, out loud and slowly.",
    "name": "The Morning Light",
    "restored": "Light falls across the garden."
   },
   {
    "key": "study",
    "label": "Study",
-   "purpose": "To be intelligent",
+   "purpose": "look closer",
    "prompt": "Find one word or detail you hadn't noticed, and ask what it means.",
    "name": "The Quiet Grove",
    "restored": "The grove puts out new leaves."
@@ -93,7 +97,7 @@
   {
    "key": "memorise",
    "label": "Memorise",
-   "purpose": "To be skilful",
+   "purpose": "keep it with you",
    "prompt": "Say one verse from memory without looking.",
    "name": "The Stepping Stones",
    "restored": "The stones settle in the stream."
@@ -101,7 +105,7 @@
   {
    "key": "meditate",
    "label": "Meditate",
-   "purpose": "To be fruitful",
+   "purpose": "let it sink in",
    "prompt": "Sit quietly for one minute and think over one phrase.",
    "name": "The Still Pool",
    "restored": "The pool is calm and clear."
@@ -109,7 +113,7 @@
   {
    "key": "apply",
    "label": "Apply",
-   "purpose": "To be obedient",
+   "purpose": "live it today",
    "prompt": "Choose one thing from the passage to do today.",
    "name": "The Good Soil",
    "restored": "The soil is ready for seed."
@@ -117,7 +121,7 @@
   {
    "key": "proclaim",
    "label": "Proclaim",
-   "purpose": "To multiply",
+   "purpose": "pass it on",
    "prompt": "Tell someone one thing you learnt today.",
    "name": "The Scattered Seeds",
    "restored": "Seeds are carried on the wind."
@@ -128,7 +132,7 @@
   "cues": null
  },
  "prayer_before": {
-  "intro": "Pray first, if you like. You can skip this.",
+  "intro": "Pray first, if you’d like.",
   "family": "Lord, as we open your Word, quiet our minds and open our hearts. Teach us what you want us to see, and give us the courage to follow. Amen.",
   "little": "God, thank you for loving us. Help us listen well today. Open our hearts to your Word. Amen."
  },
@@ -334,5 +338,6 @@
   "hear",
   "meditate",
   "proclaim"
- ]
+ ],
+ "intro_line": "7 short habits a day. Finish them and the garden grows."
 }

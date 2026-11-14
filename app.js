@@ -68,7 +68,7 @@ function stopAll() { stopSpeech(); clearInterval(medTimer); }
 function chunks(line) { var m = line.match(/[^,;:.?!]+[,;:.?!]*/g); return m ? m.map(function (s) { return s.trim(); }).filter(Boolean) : [line]; }
 function after(text) { var c = text.slice(-1); return PAUSE[c] || 400; }
 /* list = [{text, pause}] phrases; onPhrase(i) fires as phrase i begins */
-function playPhrases(list, onPhrase, onEnd, onSilent) {
+function playPhrases(list, onPhrase, onEnd, onSilent, wait) {
   stopSpeech();
   var tok = speakToken, i = 0, useVoice = speechOK() && !noVoice;
   if (!useVoice && onSilent) { onSilent(); }
@@ -93,9 +93,14 @@ function playPhrases(list, onPhrase, onEnd, onSilent) {
     var idx = i++; onPhrase(idx);
     speakChunks(chunks(list[idx].text), 0, function () { timers.push(setTimeout(step, list[idx].pause || 0)); });
   }
-  /* The first phrase must be spoken inside the tap itself: iPhones refuse speech that starts from a timer. */
-  step();
+  /* iPhones refuse speech that first starts from a timer. So a silent word is spoken inside the tap to unlock the
+     voice; the reading itself then follows after the pause (wait, in ms). With no wait it starts in the tap. */
+  if (wait) {
+    if (useVoice) { try { var pr = new SpeechSynthesisUtterance("."); pr.volume = 0; pr.rate = 1; window.speechSynthesis.speak(pr); } catch (e3) {} }
+    timers.push(setTimeout(step, wait));
+  } else { step(); }
 }
+var LEAD = 1500;
 /* lines of the passage, with a longer pause at the end of each verse */
 function lines() { return FLAT.map(function (l) { return { text: l.text, pause: l.last ? 1200 : 0 }; }); }
 function playRecording(onLine, onEnd) {
@@ -228,7 +233,7 @@ function seeds() { return '<div class="seeds" aria-hidden="true">' + act().map(f
 
 /* ---------- views ---------- */
 function viewWelcome() {
-  return '<div class="hero">' + land(-1, true) + '<div class="copy"><h1 data-focus>Walking the Word</h1><p class="muted">' + esc(P.opening_line) + '</p></div><div style="height:14px"></div></div>' +
+  return '<div class="hero">' + land(-1, true) + '<div class="copy"><h1 data-focus>Walking the Word</h1><p class="muted">' + esc(P.opening_line) + '</p><p id="introLine">' + esc(P.intro_line || "") + '</p></div><div style="height:14px"></div></div>' +
     '<div class="card"><label for="nameIn"><b>Your name</b> <span class="muted small">(optional)</span></label><input type="text" id="nameIn" autocomplete="given-name" maxlength="40" value="' + esc(S.name) + '"><div class="row">' + btn("begin", "Begin the walk") + "</div></div>";
 }
 function gardenCard() {
@@ -242,17 +247,17 @@ function gardenCard() {
 function viewHome() {
   var a = act(), nd = nDone(), next = nextOpen(), wk = weekDots(), rest = resting(), day = rest ? S.revealed : Math.min(S.revealed + 1, N);
   V.view = Math.min(V.view, S.revealed);
-  var h = '<div class="hero">' + land(-1) + '<div class="copy"><p class="label" id="dayLabel">' + (S.name ? esc(S.name) + " · " : "") + (finished() ? "Journey complete" : "Day " + day + " of " + N + (rest ? " · complete" : "")) + (S.journey > 1 ? " · journey " + S.journey : "") + '</p></div><div style="height:14px"></div></div>';
+  var h = '<div class="hero">' + land(-1) + '<div class="copy"><p class="label" id="dayLabel">' + (S.name ? esc(S.name) + " · " : "") + (finished() ? "Journey complete" : "Day " + day + (rest ? " · complete" : "")) + (S.journey > 1 ? " · journey " + S.journey : "") + '</p></div><div style="height:14px"></div></div>';
   if (finished()) { return h + '<div class="card"><h2>The garden is complete.</h2><p>You have walked every day of the journey.</p></div>' + gardenCard() + weekCard(wk); }
   h += '<div class="card"><div class="label">Passage for today</div><h2>' + esc(P.passage.reference) + '</h2><p class="muted small">' + esc(P.passage.heading) + " · today’s verse: " + focusV() + "</p>" + seeds();
   if (rest) { h += '<p id="restMsg" role="status"><b>Today’s walk is complete.</b> A new day opens tomorrow. You can walk any station again until then.</p>'; }
   else {
-    h += '<p class="muted small">' + nd + " of " + a.length + " habits today. Finish all " + a.length + " and something new grows in the garden.</p>";
+    h += '<p class="muted small">' + nd + " of " + a.length + " habits today. Walk all " + a.length + " today and something new grows.</p>";
     h += next >= 0 ? '<div class="row">' + btn("next", nd ? "Continue the walk" : "Begin the walk") + "</div>" : "";
   }
-  h += '<div class="tabs" role="group" aria-label="Length of walk"><button class="tab" data-act="walk" data-i="0" aria-pressed="' + !S.little + '">Full walk (' + H.length + ')</button><button class="tab" data-act="walk" data-i="1" aria-pressed="' + !!S.little + '">Little ones (' + LITTLE.length + ")</button></div></div>";
+  h += '<div class="tabs" role="group" aria-label="Length of walk"><button class="tab" data-act="walk" data-i="0" aria-pressed="' + !S.little + '">Everyone · ' + H.length + ' habits</button><button class="tab" data-act="walk" data-i="1" aria-pressed="' + !!S.little + '">With little ones · ' + LITTLE.length + " habits</button></div></div>";
   h += gardenCard();
-  h += '<div class="stack"><div class="label">' + (S.little ? "A short walk for little ones" : "Seven ways to walk") + '</div><div class="stations">';
+  h += '<div class="stack"><div class="label">' + (S.little ? "A short walk with little ones" : H.length + " ways to walk") + '</div><div class="stations">';
   a.forEach(function (i) {
     var s = H[i];
     h += '<button class="station" data-act="open" data-i="' + i + '" data-station="' + s.key + '"><span><span class="label">' + esc(s.label + " · " + s.purpose) + '</span><br><span class="nm">' + esc(s.name) + '</span><br><span class="bl">' + esc(s.prompt) + '</span></span><span class="badge' + (S.done[i] ? " ok" : "") + '" aria-hidden="true">' + (S.done[i] ? "✓" : "") + "</span></button>";
@@ -265,18 +270,21 @@ function viewHear() {
   var h = V.hear, rec = !!(P.audio && P.audio.src && !h.recFailed), voice = rec || (speechOK() && !noVoice && !h.silent), pb = P.prayer_before;
   var s = head(0);
   if (!h.prayed) {
-    s += '<div class="card soft"><p class="muted small">' + esc(pb.intro) + '</p><p class="prayer" style="text-align:left;font-size:1.15rem">' + esc(h.little ? pb.little : pb.family) + '</p><div class="row">' +
-      btn("pray-listen", "Listen to the prayer", "alt") + btn("pray-done", "Amen", "") + btn("pray-swap", h.little ? "Family prayer" : "For little ones", "quiet") + btn("pray-done", "Skip", "quiet") + "</div></div>";
+    s += '<div class="card soft"><p class="muted small">' + esc(pb.intro) + '</p><p class="prayer" style="text-align:left;font-size:1.15rem">' + esc(h.little ? pb.little : pb.family) + "</p>" + (h.ready ? '<p class="countin" id="countIn" role="status">Get ready. Be still…</p>' : "") + '<div class="row">' +
+      btn("pray-listen", "Listen to the prayer", "alt") + btn("pray-done", "Amen, let’s go", "") + btn("pray-swap", h.little ? "Longer prayer" : "Shorter prayer", "quiet") + "</div></div>";
   }
-  s += '<div class="card"><p>Press Listen and let the words wash over you. Tap any line to hear it again.</p><h3>' + esc(P.passage.reference) + '</h3><div class="scripture">' + passage("hear") + "</div>" + credit();
+  s += '<div class="card"><p>Press Listen and let the words wash over you. Tap any line to hear it again.</p>';
   if (!voice) { s += '<p class="note">This device has no English voice, so the lines light up at a reading pace instead.</p>'; }
   if (!rec && speechOK() && voices().length > 1) {
     var cur = pickVoice();
     s += '<label class="small muted" for="voiceSel">Voice</label><select id="voiceSel">' + voices().map(function (v) { return '<option' + (cur && v.name === cur.name ? " selected" : "") + ">" + esc(v.name) + "</option>"; }).join("") + "</select>";
   }
-  s += '<div class="row">' + btn("hear-play", h.playing ? "Stop" : (h.heard ? "Listen again" : "Listen"));
+  if (h.ready && h.prayed) { s += '<p class="countin" id="countIn" role="status">Get ready. Be still…</p>'; }
+  s += '<div class="row" id="listenRow">' + btn("hear-play", h.playing ? "Stop" : (h.heard ? "Listen again" : "Listen"));
   if (h.heard || h.taps >= 3) { s += btn("finish", "Done", "alt", ' data-i="0"'); }
-  return s + "</div></div>";
+  s += "</div>";
+  s += '<h3>' + esc(P.passage.reference) + '</h3><div class="scripture">' + passage("hear") + "</div>" + credit();
+  return s + "</div>";
 }
 function viewRead() {
   var tot = FLAT.length, n = V.read.lit.length;
@@ -335,13 +343,13 @@ function viewMem() {
   s += '<div class="river"><div class="slots">' + slots + '</div><div class="tray">' + tray + "</div></div>";
   if (m.nudge) { s += '<p class="note warm" role="status">That stone belongs a little later. Try another.</p>'; }
   if (m.invited && !m.declined) {
-    s += '<div class="invite" role="group"><h3>These words are still settling in.</h3><p>Would you like to walk this verse another way? It is a Spiritual Growth Challenge, short and kind.</p><div class="row">' + btn("mem-accept", "Yes, let’s walk it") + btn("mem-keep", "Keep trying", "alt") + "</div></div>";
+    s += '<div class="invite" role="group"><h3>These words are still settling in.</h3><p>Would you like to walk this verse another way? It is short and kind.</p><div class="row">' + btn("mem-accept", "Yes, let’s walk it") + btn("mem-keep", "Keep trying", "alt") + "</div></div>";
   }
   s += '<div class="row">' + btn("mem-peek", m.peek ? "Cover it again" : "Peek at the verse", "alt") + btn("mem-help", "Help me go deeper", "quiet") + "</div></div>";
   return s;
 }
 function viewGC() {
-  var m = V.mem, g = m.gc, s = '<div class="card"><div class="label">Spiritual Growth Challenge</div>', lines = verseText(m.v);
+  var m = V.mem, g = m.gc, s = '<div class="card"><div class="label">Another way to walk it</div>', lines = verseText(m.v);
   if (g.step === "choose") {
     var paths = [];
     if (picLines(m.v).length) { paths.push([0, "Picture it", "See the lines as pictures from the garden."]); }
@@ -385,7 +393,7 @@ function viewApply() {
     return h + "</div></div>";
   }
   if (a.step === "report") {
-    return h + '<div class="card"><div class="phrase">' + esc(Q.cards[a.card]) + '</div><p>Come back and tell us how it went. (In this prototype you can report right now.)</p><div class="stack">' + btn("ap-report", "I did it", "", ' data-i="0"') + btn("ap-report", "I did a smaller version", "alt", ' data-i="1"') + btn("ap-report", "I couldn’t get to it", "alt", ' data-i="2"') + "</div></div>";
+    return h + '<div class="card"><div class="phrase">' + esc(Q.cards[a.card]) + '</div><p>Come back later and note how it went. (In this prototype you can note it right now.)</p><div class="stack">' + btn("ap-report", "I did it", "", ' data-i="0"') + btn("ap-report", "I did a smaller version", "alt", ' data-i="1"') + btn("ap-report", "I couldn’t get to it", "alt", ' data-i="2"') + "</div></div>";
   }
   if (a.step === "barrier") {
     h += '<div class="card"><p>What made it hard? There is no wrong answer.</p><div class="chips">';
@@ -414,7 +422,7 @@ function viewRestored() {
   return '<div class="hero">' + land(i) + '<div style="height:14px"></div></div><div class="card"><div class="label">' + n + " of " + act().length + " habits today</div>" + seeds() + "<h2 data-focus>" + esc(H[i].restored) + '</h2><div class="row">' + (next >= 0 ? btn("next", "Next") + btn("home", "Back to the garden", "alt") : btn("home", "Back to the garden")) + "</div></div>";
 }
 function viewAlmanac() {
-  var rev = D.items.slice(0, S.revealed), h = back() + '<h2 data-focus>Almanac</h2><p class="muted">' + (rev.length ? rev.length + " revealed so far." : "Nothing revealed yet. Walk all seven habits to grow the first thing in the garden.") + '</p><div class="agrid" id="almanacGrid">';
+  var rev = D.items.slice(0, S.revealed), h = back() + '<h2 data-focus>Almanac</h2><p class="muted">' + (rev.length ? rev.length + " revealed so far." : "Nothing revealed yet. Walk all 7 habits to grow the first thing in the garden.") + '</p><div class="agrid" id="almanacGrid">';
   rev.forEach(function (it) { h += '<figure data-day="' + it.day + '">' + med({ it: it, changed: it.type === "Maturation" }).replace('width="200"', 'loading="lazy" width="200"') + "<figcaption>" + it.day + ". " + esc(it.name) + "</figcaption></figure>"; });
   return h + "</div>";
 }
@@ -463,16 +471,16 @@ function viewNotes() {
   });
   h += '<fieldset><legend>Who played?</legend><div class="chips">';
   AGES.forEach(function (a, i) { h += '<button class="chip" data-act="pt-age" data-i="' + i + '" aria-pressed="' + (pt.age === i) + '">' + esc(a) + "</button>"; });
-  h += '</div></fieldset><label for="ptw"><b>One word for how you felt when you stumbled</b></label><input type="text" id="ptw" data-bind="pt.word" value="' + esc(pt.word) + '"><label for="ptc"><b>What would you change?</b></label><textarea id="ptc" data-bind="pt.change">' + esc(pt.change) + '</textarea><div class="row">' + btn("pt-save", "Save notes") + "</div>";
+  h += '</div></fieldset><label for="ptw"><b>One word for how you felt when you got stuck</b></label><input type="text" id="ptw" data-bind="pt.word" value="' + esc(pt.word) + '"><label for="ptc"><b>What would you change?</b></label><textarea id="ptc" data-bind="pt.change">' + esc(pt.change) + '</textarea><div class="row">' + btn("pt-save", "Save notes") + "</div>";
   if (pt.saved) {
     h += '<p class="note good" role="status">Saved on this device.</p><label class="sr" for="ptout">Copy notes</label><textarea id="ptout" readonly rows="10">' + esc(pt.saved) + '</textarea><div class="row">' + btn("pt-copy", "Copy notes", "alt") + '</div><p class="note" id="ptmsg" role="status">' + esc(pt.msg || "") + "</p>";
   }
   return h + "</div>";
 }
 function viewAbout() {
-  return back() + '<h2 data-focus>About this prototype</h2><div class="card"><p>One passage, seven habits, and a garden that grows in the order of Genesis 1: one new thing for each day you finish the walk, and one day of the journey for each calendar day.</p><p>Listening uses your device’s voice at a slow pace, unless a recording has been added.</p><p>Your progress, journal and notes stay on this device.</p>' +
+  return back() + '<h2 data-focus>About this prototype</h2><div class="card"><p>One passage, 7 habits, and a garden that grows in the order of Genesis 1: one new thing for each day you finish the walk, and one day of the journey for each calendar day.</p><p>The journey is ' + N.toLocaleString("en-GB") + ' days long, one picture for each.</p><p>Listening uses your device’s voice at a slow pace, unless a recording has been added.</p><p>Your progress, journal and notes stay on this device.</p>' +
     '<p class="muted small" id="picsSaved">' + (PICS.on ? "Pictures saved for offline use: " + PICS.saved + " of " + N + "." : "") + "</p>" +
-    '<p class="muted small">' + esc(P.passage.reference) + "</p>" + credit() + '<div class="row">' + btn("new-journey", "New journey", "alt") + btn("reset", "Reset", "alt") + '</div><p class="muted small">New journey starts again from day 1 and keeps your name and journal. Reset clears everything on this device.</p></div>';
+    '<p class="muted small">' + esc(P.passage.reference) + "</p>" + (P.passage.copyright_full || P.passage.copyright).map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join("") + '<div class="row">' + btn("new-journey", "New journey", "alt") + btn("reset", "Reset", "alt") + '</div><p class="muted small">New journey starts again from day 1 and keeps your name and journal. Reset clears everything on this device.</p></div>';
 }
 function body() {
   if (!S.started) { return viewWelcome(); }
@@ -575,8 +583,8 @@ function summary() {
   var pt = V.pt, t = S.tele, q = pt.q.map(function (x) { return x === null ? "-" : x; });
   return ["Walking the Word playtest", "Passage: " + P.passage.reference, "Who: " + (pt.age === null ? "-" : AGES[pt.age])]
     .concat(PTQ.map(function (x, i) { return x + " (1-5): " + q[i]; }))
-    .concat(["Word for stumbling: " + (pt.word || "-"), "Change: " + (pt.change || "-"),
-      "Stumbles: " + t.stumbles + " | Invitations shown: " + t.invites + " | Accepted: " + t.accepted + " | Kept trying: " + t.kept + " | Asked for help: " + t.help + " | Growth Challenges finished: " + t.gcDone + " | Paths: " + (t.paths.join(", ") || "-"),
+    .concat(["Word for getting stuck: " + (pt.word || "-"), "Change: " + (pt.change || "-"),
+      "Times stuck: " + t.stumbles + " | Invitations shown: " + t.invites + " | Accepted: " + t.accepted + " | Kept trying: " + t.kept + " | Asked for help: " + t.help + " | Other ways finished: " + t.gcDone + " | Paths: " + (t.paths.join(", ") || "-"),
       "Days walked: " + S.revealed + " | Habits today: " + nDone() + "/" + act().length + (S.little ? " (little ones)" : "")]).join("\n");
 }
 function copyText(txt, ok, fail) { try { navigator.clipboard.writeText(txt).then(ok, fail); } catch (e) { fail(); } }
@@ -606,20 +614,21 @@ shell.addEventListener("click", function (e) {
     case "newday": S.last = ""; save(); goHome(); break;
     case "walk": S.little = i === 1; save(); if (!resting() && nextOpen() < 0 && S.revealed < N) { finishDay(); } else { render(); } break;
     case "fill": { S.last = ""; rollover(); var aa = act(); aa.forEach(function (j, k) { if (k < aa.length - 1) { S.done[j] = true; } }); save(); complete(aa[aa.length - 1]); break; }
-    case "pray-listen": playPhrases([{ text: V.hear.little ? P.prayer_before.little : P.prayer_before.family, pause: 0 }], function () {}, function () {}, null); break;
+    case "pray-listen": V.hear.ready = true; render(); playPhrases([{ text: V.hear.little ? P.prayer_before.little : P.prayer_before.family, pause: 0 }], function () { V.hear.ready = false; render(); }, function () {}, null, LEAD); break;
     case "pray-swap": V.hear.little = !V.hear.little; render(); break;
-    case "pray-done": stopSpeech(); V.hear.prayed = true; render(); break;
+    case "pray-done": stopSpeech(); V.hear.prayed = true; V.hear.ready = false; render(); break;
     case "hear-play":
-      if (V.hear.playing) { stopSpeech(); V.hear.playing = false; V.hear.idx = -1; render(); break; }
+      if (V.hear.playing) { stopSpeech(); V.hear.playing = false; V.hear.ready = false; V.hear.idx = -1; render(); break; }
       V.hear.playing = true; V.hear.prayed = true; render();
       if (P.audio && P.audio.src && !V.hear.recFailed) {
         playRecording(function (k) { if (k !== V.hear.idx) { V.hear.idx = k; render(); } }, function (failed) { V.hear.idx = -1; V.hear.playing = false; if (failed) { V.hear.recFailed = true; } else { V.hear.heard = true; } render(); });
       } else {
-        playPhrases(lines(), function (k) { V.hear.idx = k; render(); }, function () { V.hear.idx = -1; V.hear.heard = true; V.hear.playing = false; render(); }, function () { V.hear.silent = true; render(); });
+        V.hear.ready = true; render();
+        playPhrases(lines(), function (k) { V.hear.ready = false; V.hear.idx = k; render(); }, function () { V.hear.idx = -1; V.hear.heard = true; V.hear.playing = false; render(); }, function () { V.hear.silent = true; render(); }, LEAD);
       }
       break;
     case "hear-ph":
-      V.hear.taps++; V.hear.playing = false;
+      V.hear.taps++; V.hear.playing = false; V.hear.ready = false;
       playPhrases([{ text: FLAT[i].text, pause: 0 }], function () { V.hear.idx = i; render(); }, function () { V.hear.idx = -1; render(); }, function () { V.hear.silent = true; render(); });
       break;
     case "read-ph": if (V.read.lit.indexOf(i) < 0) { V.read.lit.push(i); } render(); break;

@@ -249,3 +249,5 @@ dl.facts dd { margin: 0; overflow-wrap: anywhere; }
 .loading { text-align: center; padding: 30vh 16px 0; font-family: var(--font-text); font-size: 1.2rem; color: var(--muted); }
 .garden:empty { display: none; }
 .hero .copy { padding-top: 12px; }
+.countin { text-align: center; font-family: var(--font-text); font-size: 1.15rem; color: var(--water); padding: 10px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); animation: fade .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .countin { animation: none; } }
