@@ -221,6 +221,8 @@ dl.facts dd { margin: 0; overflow-wrap: anywhere; }
 
 /* passage credit and poetry */
 .credit { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+.apicredit { font-size: .75rem; color: var(--muted); text-align: center; margin: 6px 0 0; }
+.apicredit a { color: inherit; text-decoration: underline; }
 .scripture .ph { display: block; }
 .scripture .ph.cont { padding-left: 1.2em; }
 .vhead { color: var(--muted); font-size: .95rem; font-family: var(--font-ui); }
