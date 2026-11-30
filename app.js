@@ -200,7 +200,9 @@ function testbar() {
   if (!TEST) { return ""; }
   return '<div class="testbar" id="testbar"><b>Test mode</b><label>Skip to day <input id="skipN" type="number" min="0" max="' + N + '" inputmode="numeric"></label>' + btn("skip", "Go", "alt") + btn("fill", "Complete today", "alt") + btn("newday", "Open next day", "alt") + "</div>";
 }
-function footer() { return '<div class="foot">' + btn("almanac", "Almanac", "quiet") + btn("journal", "Faith Journal", "quiet") + btn("notes", "Playtest notes", "quiet") + btn("about", "About", "quiet") + "</div>"; }
+function footer() { return '<div class="foot">' + btn("almanac", "Almanac", "quiet") + btn("journal", "Faith Journal", "quiet") + btn("notes", "Playtest notes", "quiet") + btn("about", "About", "quiet") + "</div>" + apiCredit(); }
+/* API.Bible Starter plan terms: a visible citation and hyperlink to https://api.bible in the app */
+function apiCredit() { return '<p class="apicredit">Powered by <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a></p>'; }
 function credit() { return P.passage.copyright.map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join(""); }
 function verseText(v) { return P.passage.stanzas.reduce(function (a, st) { return a.concat(st); }, []).filter(function (x) { return x[0] === v; })[0][1]; }
 function passage(kind) {
@@ -480,7 +482,7 @@ function viewNotes() {
 function viewAbout() {
   return back() + '<h2 data-focus>About this prototype</h2><div class="card"><p>One passage, 7 habits, and a garden that grows in the order of Genesis 1: one new thing for each day you finish the walk, and one day of the journey for each calendar day.</p><p>The journey is ' + N.toLocaleString("en-GB") + ' days long, one picture for each.</p><p>Listening uses your device’s voice at a slow pace, unless a recording has been added.</p><p>Your progress, journal and notes stay on this device.</p>' +
     '<p class="muted small" id="picsSaved">' + (PICS.on ? "Pictures saved for offline use: " + PICS.saved + " of " + N + "." : "") + "</p>" +
-    '<p class="muted small">' + esc(P.passage.reference) + "</p>" + (P.passage.copyright_full || P.passage.copyright).map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join("") + '<div class="row">' + btn("new-journey", "New journey", "alt") + btn("reset", "Reset", "alt") + '</div><p class="muted small">New journey starts again from day 1 and keeps your name and journal. Reset clears everything on this device.</p></div>';
+    '<p class="muted small">' + esc(P.passage.reference) + "</p>" + (P.passage.copyright_full || P.passage.copyright).map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join("") + apiCredit() + '<div class="row">' + btn("new-journey", "New journey", "alt") + btn("reset", "Reset", "alt") + '</div><p class="muted small">New journey starts again from day 1 and keeps your name and journal. Reset clears everything on this device.</p></div>';
 }
 function body() {
   if (!S.started) { return viewWelcome(); }
