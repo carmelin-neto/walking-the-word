@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-/* Walking the Word: the original prototype's stations and look, with Psalm 1 (ESV), seven habits,
+/* Walking the Word: the original prototype's stations and look, with Psalm 1 (KJV, NLT or AMP, from API.Bible), seven habits,
    and the garden of approved pictures from the register. All wording lives in passage.json. */
 var TEST = /[?&]test=1(&|$)/.test(location.search);
 var KEY = TEST ? "wtw:test:v2" : "wtw:v2";
@@ -20,7 +20,7 @@ function item(day) { return D.items[day - 1]; }
 
 /* ---------- state ---------- */
 function blank(name, journey) {
-  return { name: name || "", started: false, size: 0, revealed: 0, done: [], days: [], verses: [], refl: [], acts: [], procl: [], notes: [], journey: journey || 1, voice: "", little: false, last: "", doneDay: 1,
+  return { name: name || "", started: false, size: 0, revealed: 0, done: [], days: [], verses: [], refl: [], acts: [], procl: [], notes: [], journey: journey || 1, voice: "", tr: "", little: false, last: "", doneDay: 1,
     tele: { stumbles: 0, invites: 0, accepted: 0, kept: 0, help: 0, gcDone: 0, paths: [] } };
 }
 var mem = null;
@@ -204,9 +204,19 @@ function footer() { return '<div class="foot">' + btn("almanac", "Almanac", "qui
 /* API.Bible Starter plan terms: a visible citation and hyperlink to https://api.bible in the app */
 function apiCredit() { return '<p class="apicredit">Powered by <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a></p>'; }
 function credit() { return P.passage.copyright.map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join(""); }
+/* the chosen translation becomes P.passage; its own study questions and meditation line come with it */
+function useTr(code) {
+  var T = P.translations, t = T[code] || T[P.default_translation];
+  P.passage = t; P.study.questions = t.questions; P.meditate.phrase_line = t.phrase_line;
+  FLAT = [];
+  t.stanzas.forEach(function (st) { st.forEach(function (v) { v[1].forEach(function (tx, li) { FLAT.push({ v: v[0], text: tx, last: li === v[1].length - 1 }); }); }); });
+  return t.code;
+}
+/* API.Bible Fair Use Management System: report each time Scripture is shown (tracker loaded in index.html) */
+function fumsView() { try { if (P.passage.fums && window.fums) { window.fums("trackView", P.passage.fums); } } catch (e) {} }
 function verseText(v) { return P.passage.stanzas.reduce(function (a, st) { return a.concat(st); }, []).filter(function (x) { return x[0] === v; })[0][1]; }
 function passage(kind) {
-  var out = '<p class="vhead">' + esc(P.passage.heading) + "</p>", k = 0;
+  var out = P.passage.heading ? '<p class="vhead">' + esc(P.passage.heading) + "</p>" : "", k = 0;
   P.passage.stanzas.forEach(function (st) {
     st.forEach(function (v) {
       out += '<span class="v"><span class="vn" aria-hidden="true">' + v[0] + "</span>";
@@ -251,7 +261,7 @@ function viewHome() {
   V.view = Math.min(V.view, S.revealed);
   var h = '<div class="hero">' + land(-1) + '<div class="copy"><p class="label" id="dayLabel">' + (S.name ? esc(S.name) + " · " : "") + (finished() ? "Journey complete" : "Day " + day + (rest ? " · complete" : "")) + (S.journey > 1 ? " · journey " + S.journey : "") + '</p></div><div style="height:14px"></div></div>';
   if (finished()) { return h + '<div class="card"><h2>The garden is complete.</h2><p>You have walked every day of the journey.</p></div>' + gardenCard() + weekCard(wk); }
-  h += '<div class="card"><div class="label">Passage for today</div><h2>' + esc(P.passage.reference) + '</h2><p class="muted small">' + esc(P.passage.heading) + " · today’s verse: " + focusV() + "</p>" + seeds();
+  h += '<div class="card"><div class="label">Passage for today</div><h2>' + esc(P.passage.reference) + '</h2><p class="muted small">' + (P.passage.heading ? esc(P.passage.heading) + " · today’s verse: " : "Today’s verse: ") + focusV() + "</p>" + seeds();
   if (rest) { h += '<p id="restMsg" role="status"><b>Today’s walk is complete.</b> A new day opens tomorrow. You can walk any station again until then.</p>'; }
   else {
     h += '<p class="muted small">' + nd + " of " + a.length + " habits today. Walk all " + a.length + " today and something new grows.</p>";
@@ -413,7 +423,7 @@ function viewApply() {
 function viewProclaim() {
   var pr = V.pr, Q = P.proclaim, h = head(6), vs = P.passage.stanzas.reduce(function (a, st) { return a.concat(st.map(function (x) { return x[0]; })); }, []);
   h += '<div class="card"><p>' + esc(Q.intro) + '</p><div class="tabs" role="group">' + vs.map(function (v) { return '<button class="tab" data-act="pr-verse" data-i="' + v + '" aria-pressed="' + (pr.v === v) + '">Verse ' + v + "</button>"; }).join("") + "</div>";
-  h += '<div class="scripture">' + verseText(pr.v).map(function (t, i) { return '<span class="ph' + (i ? " cont" : "") + '" style="cursor:default;border:0">' + esc(t) + "</span>"; }).join("") + '</div><p class="muted small">Psalm 1:' + pr.v + " (ESV)</p><p>" + esc(Q.say) + "</p>";
+  h += '<div class="scripture">' + verseText(pr.v).map(function (t, i) { return '<span class="ph' + (i ? " cont" : "") + '" style="cursor:default;border:0">' + esc(t) + "</span>"; }).join("") + '</div><p class="muted small">Psalm 1:' + pr.v + " (" + esc(P.passage.code) + ")</p><p>" + esc(Q.say) + "</p>";
   h += '<label for="prwho"><b>' + esc(Q.who) + '</b></label><input type="text" id="prwho" data-bind="pr.who" maxlength="60" value="' + esc(pr.who) + '">';
   h += '<div class="row">' + btn("pr-said", Q.said) + btn("pr-send", Q.send, "alt") + '</div><p class="note" id="prmsg" role="status">' + esc(pr.msg || "") + "</p>";
   if (pr.did) { h += '<div class="row">' + btn("finish", "Done", "", ' data-i="6"') + "</div>"; }
@@ -482,6 +492,7 @@ function viewNotes() {
 function viewAbout() {
   return back() + '<h2 data-focus>About this prototype</h2><div class="card"><p>One passage, 7 habits, and a garden that grows in the order of Genesis 1: one new thing for each day you finish the walk, and one day of the journey for each calendar day.</p><p>The journey is ' + N.toLocaleString("en-GB") + ' days long, one picture for each.</p><p>Listening uses your device’s voice at a slow pace, unless a recording has been added.</p><p>Your progress, journal and notes stay on this device.</p>' +
     '<p class="muted small" id="picsSaved">' + (PICS.on ? "Pictures saved for offline use: " + PICS.saved + " of " + N + "." : "") + "</p>" +
+    '<div class="label">Bible translation</div><div class="tabs" role="group" aria-label="Bible translation">' + Object.keys(P.translations).map(function (c) { var t = P.translations[c]; return '<button class="tab" data-act="tr" data-tr="' + esc(c) + '" aria-pressed="' + (P.passage.code === c) + '" title="' + esc(t.name) + '">' + esc(c) + "</button>"; }).join("") + "</div>" +
     '<p class="muted small">' + esc(P.passage.reference) + "</p>" + (P.passage.copyright_full || P.passage.copyright).map(function (c) { return '<p class="credit">' + esc(c) + "</p>"; }).join("") + apiCredit() + '<div class="row">' + btn("new-journey", "New journey", "alt") + btn("reset", "Reset", "alt") + '</div><p class="muted small">New journey starts again from day 1 and keeps your name and journal. Reset clears everything on this device.</p></div>';
 }
 function body() {
@@ -528,7 +539,7 @@ function goHome() { stopAll(); V.screen = "home"; render(true); }
 function openStation(i) {
   stopAll();
   if (V.screen === "home") { try { history.pushState({ s: "st" }, ""); } catch (e) {} }
-  V.screen = "st"; V.st = i;
+  V.screen = "st"; V.st = i; fumsView();
   V.hear = { idx: -1, heard: false, playing: false, taps: 0, silent: false, prayed: false, little: !!S.little, recFailed: false };
   V.read = { lit: [] };
   V.med = { phase: "breathe", word: null, note: "", tick: 0 };
@@ -608,6 +619,7 @@ shell.addEventListener("click", function (e) {
       go(a); break;
     case "page": if (i <= S.revealed) { V.pageFrom = V.screen; V.page = i; go("page"); } break;
     case "page-back": stopAll(); V.screen = V.pageFrom || "home"; render(true); break;
+    case "tr": { var tc = el.getAttribute("data-tr"); if (P.translations[tc]) { S.tr = useTr(tc); save(); render(); } break; }
     case "size": S.size = i; document.documentElement.setAttribute("data-size", String(i)); save(); render(); break;
     case "day-prev": V.view = Math.max(0, V.view - 1); render(); break;
     case "day-next": V.view = Math.min(S.revealed, V.view + 1); render(); break;
@@ -674,7 +686,7 @@ shell.addEventListener("click", function (e) {
     case "pr-verse": V.pr.v = i; V.pr.msg = ""; render(); break;
     case "pr-said": V.pr.did = true; S.procl.unshift({ d: d, v: V.pr.v, who: V.pr.who.trim() }); save(); render(); break;
     case "pr-send": {
-      var txt = verseText(V.pr.v).join(" ") + " (Psalm 1:" + V.pr.v + " ESV)";
+      var txt = verseText(V.pr.v).join(" ") + " (Psalm 1:" + V.pr.v + " " + P.passage.code + ")";
       var done = function (msg) { V.pr.did = true; V.pr.msg = msg || ""; S.procl.unshift({ d: d, v: V.pr.v, who: V.pr.who.trim() }); save(); render(); };
       if (navigator.share) { navigator.share({ text: txt }).then(function () { done(""); }, function () {}); }
       else { copyText(txt, function () { done(P.proclaim.copied); }, function () { done(txt); }); }
@@ -736,9 +748,7 @@ function cachePictures() {
 function preloadNext() { try { if (S.revealed < N) { new Image().src = src(item(S.revealed + 1)); } } catch (e) {} }
 Promise.all(["data.json", "passage.json"].map(function (f) { return fetch(f).then(function (r) { if (!r.ok) { throw new Error(f); } return r.json(); }); })).then(function (res) {
   D = res[0]; P = res[1]; H = P.habits; N = D.items.length; LITTLE = P.little_walk || [];
-  FLAT = [];
-  P.passage.stanzas.forEach(function (st) { st.forEach(function (v) { v[1].forEach(function (t, li) { FLAT.push({ v: v[0], text: t, last: li === v[1].length - 1 }); }); }); });
-  S = loadState(); V.view = S.revealed;
+  S = loadState(); S.tr = useTr(S.tr); V.view = S.revealed;
   document.documentElement.setAttribute("data-size", String(S.size));
   try { if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = function () { noVoice = false; if (V.screen === "st" && H[V.st].key === "hear" && !V.hear.playing) { render(); } }; } } catch (e) {}
   render(false);
