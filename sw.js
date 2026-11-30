@@ -1,4 +1,4 @@
-const V='wtw-3bfbb7927f64',PV='wtw-pics-dda5e2b52180',FILES=["./", "index.html", "app.css", "app.js", "data.json", "passage.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/lexend.woff2", "fonts/literata.woff2", "fonts/literata-italic.woff2"];
+const V='wtw-f4ef0644af92',PV='wtw-pics-dda5e2b52180',FILES=["./", "index.html", "app.css", "app.js", "data.json", "passage.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/lexend.woff2", "fonts/literata.woff2", "fonts/literata-italic.woff2"];
 /* The app shell is stored at install. Pictures are stored by the page, in the background, in their own cache (PV),
    so an app update does not download the pictures again. */
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
