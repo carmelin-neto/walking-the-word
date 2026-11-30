@@ -1,0 +1,45 @@
+{
+ "_note": "Study questions per translation, two per verse, written from that translation's own wording of Psalm 1. 'answer' is the index of the right option. 'check' is a phrase that must appear in the verse's text; build_passage.py stops if it does not, so a wording change in a refresh cannot leave a wrong answer in the app.",
+ "KJV": [
+  {"q": "Whose counsel does the blessed man not walk in?", "verse": 1, "options": ["The counsel of the ungodly", "The counsel of the righteous", "The counsel of the LORD"], "answer": 0, "check": "counsel of the ungodly"},
+  {"q": "Whose seat does he not sit in?", "verse": 1, "options": ["The seat of the righteous", "The seat of the scornful", "The seat of sinners"], "answer": 1, "check": "seat of the scornful"},
+  {"q": "What is his delight in?", "verse": 2, "options": ["The way of sinners", "The counsel of the ungodly", "The law of the LORD"], "answer": 2, "check": "law of the LORD"},
+  {"q": "When does he meditate on the law of the LORD?", "verse": 2, "options": ["Only in the morning", "Once a week", "Day and night"], "answer": 2, "check": "day and night"},
+  {"q": "Where is the tree planted?", "verse": 3, "options": ["By the rivers of water", "In the desert", "On a rock"], "answer": 0, "check": "rivers of water"},
+  {"q": "What does his leaf not do?", "verse": 3, "options": ["Grow", "Wither", "Bring forth fruit"], "answer": 1, "check": "not wither"},
+  {"q": "What are the ungodly like?", "verse": 4, "options": ["A tree in his season", "The chaff which the wind driveth away", "The rivers of water"], "answer": 1, "check": "chaff which the wind driveth away"},
+  {"q": "What drives the chaff away?", "verse": 4, "options": ["The wind", "The water", "The season"], "answer": 0, "check": "the wind driveth"},
+  {"q": "Where shall the ungodly not stand?", "verse": 5, "options": ["By the rivers of water", "In the seat of the scornful", "In the judgment"], "answer": 2, "check": "stand in the judgment"},
+  {"q": "Where shall sinners not stand?", "verse": 5, "options": ["In the congregation of the righteous", "In the way of sinners", "In the counsel of the ungodly"], "answer": 0, "check": "congregation of the righteous"},
+  {"q": "Whose way does the LORD know?", "verse": 6, "options": ["The way of sinners", "The way of the righteous", "The way of the scornful"], "answer": 1, "check": "knoweth the way of the righteous"},
+  {"q": "What shall happen to the way of the ungodly?", "verse": 6, "options": ["It shall prosper", "It shall bring forth fruit", "It shall perish"], "answer": 2, "check": "shall perish"}
+ ],
+ "NLT": [
+  {"q": "Whose advice do they not follow?", "verse": 1, "options": ["The advice of the wicked", "The advice of the godly", "The advice of the Lord"], "answer": 0, "check": "advice of the wicked"},
+  {"q": "Who do they not join in with?", "verse": 1, "options": ["The godly", "Mockers", "Their friends"], "answer": 1, "check": "join in with mockers"},
+  {"q": "What do they delight in?", "verse": 2, "options": ["The advice of the wicked", "Standing around with sinners", "The law of the Lord"], "answer": 2, "check": "law of the Lord"},
+  {"q": "When do they meditate on it?", "verse": 2, "options": ["Only in the morning", "Once a week", "Day and night"], "answer": 2, "check": "day and night"},
+  {"q": "Where are the trees planted?", "verse": 3, "options": ["Along the riverbank", "In the desert", "On a rock"], "answer": 0, "check": "along the riverbank"},
+  {"q": "What do their leaves never do?", "verse": 3, "options": ["Grow", "Wither", "Bear fruit"], "answer": 1, "check": "never wither"},
+  {"q": "What are the wicked like?", "verse": 4, "options": ["Trees along the riverbank", "Worthless chaff, scattered by the wind", "Fruit in its season"], "answer": 1, "check": "worthless chaff, scattered by the wind"},
+  {"q": "What scatters the chaff?", "verse": 4, "options": ["The wind", "The river", "The season"], "answer": 0, "check": "scattered by the wind"},
+  {"q": "When will the wicked be condemned?", "verse": 5, "options": ["At harvest time", "At the time of judgment", "Never"], "answer": 1, "check": "at the time of judgment"},
+  {"q": "Where will sinners have no place?", "verse": 5, "options": ["Among the godly", "Along the riverbank", "Among the mockers"], "answer": 0, "check": "no place among the godly"},
+  {"q": "Whose path does the Lord watch over?", "verse": 6, "options": ["The path of the wicked", "The path of the godly", "The path of mockers"], "answer": 1, "check": "path of the godly"},
+  {"q": "Where does the path of the wicked lead?", "verse": 6, "options": ["To joy", "To the riverbank", "To destruction"], "answer": 2, "check": "leads to destruction"}
+ ],
+ "AMP": [
+  {"q": "Whose counsel does the blessed man not walk in?", "verse": 1, "options": ["The counsel of the wicked", "The counsel of the righteous", "The counsel of the Lord"], "answer": 0, "check": "counsel of the wicked"},
+  {"q": "Whose seat does he not sit in?", "verse": 1, "options": ["The seat of the righteous", "The seat of scoffers", "The seat of sinners"], "answer": 1, "check": "seat of scoffers"},
+  {"q": "What is his delight in?", "verse": 2, "options": ["The path of sinners", "The counsel of the wicked", "The law of the Lord"], "answer": 2, "check": "law of the Lord"},
+  {"q": "When does he meditate on His law?", "verse": 2, "options": ["Only in the morning", "Once a week", "Day and night"], "answer": 2, "check": "day and night"},
+  {"q": "Where is the tree firmly planted?", "verse": 3, "options": ["By streams of water", "In the desert", "On a rock"], "answer": 0, "check": "streams of water"},
+  {"q": "What does its leaf not do?", "verse": 3, "options": ["Grow", "Wither", "Yield fruit"], "answer": 1, "check": "not wither"},
+  {"q": "What are the wicked like?", "verse": 4, "options": ["A tree by streams of water", "The chaff which the wind blows away", "Fruit in its season"], "answer": 1, "check": "the wind blows away"},
+  {"q": "What blows the chaff away?", "verse": 4, "options": ["The wind", "The water", "The season"], "answer": 0, "check": "the wind blows away"},
+  {"q": "Where will the wicked not stand unpunished?", "verse": 5, "options": ["By streams of water", "In the seat of scoffers", "In the judgment"], "answer": 2, "check": "in the judgment"},
+  {"q": "Where will sinners not stand?", "verse": 5, "options": ["In the assembly of the righteous", "In the path of sinners", "In the counsel of the wicked"], "answer": 0, "check": "assembly of the righteous"},
+  {"q": "Whose way does the Lord know and fully approve?", "verse": 6, "options": ["The way of sinners", "The way of the righteous", "The way of scoffers"], "answer": 1, "check": "approves the way of the righteous"},
+  {"q": "What will happen to the way of the wicked?", "verse": 6, "options": ["It will prosper", "It will yield fruit", "It shall perish"], "answer": 2, "check": "shall perish"}
+ ]
+}
